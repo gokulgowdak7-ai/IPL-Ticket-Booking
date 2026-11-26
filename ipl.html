@@ -1,0 +1,1255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPL 2027 | The Cricket Arena</title>
+
+<style>
+:root {
+    --gold: #ffc928;
+    --dark: #080d1b;
+    --panel: #121d38;
+    --muted: #aebbd4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--dark);
+    color: white;
+}
+
+header {
+    min-height: 75px;
+    padding: 15px 6%;
+    background: #101a32;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #293958;
+}
+
+.brand {
+    font-size: 25px;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 1px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.hero {
+    min-height: 530px;
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+    background:
+        linear-gradient(90deg, #080d1b 5%, #080d1bdc 48%, #080d1b55),
+        radial-gradient(circle at 80% 40%, #e56a16, #182b55 45%, #080d1b 75%);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "🏏";
+    position: absolute;
+    right: 8%;
+    top: 50%;
+    transform: translateY(-50%) rotate(-15deg);
+    font-size: clamp(130px, 25vw, 300px);
+    opacity: 0.2;
+}
+
+.hero-content {
+    max-width: 680px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-tag {
+    display: inline-block;
+    color: var(--gold);
+    border: 1px solid #806a29;
+    background: #ffc92818;
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: 1.05;
+    margin-bottom: 20px;
+    font-weight: 900;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    color: #d4dced;
+    line-height: 1.8;
+    max-width: 570px;
+    margin-bottom: 28px;
+}
+
+.button {
+    display: inline-block;
+    padding: 14px 24px;
+    background: var(--gold);
+    color: #101010;
+    text-decoration: none;
+    border: 0;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: white;
+}
+
+section {
+    padding: 65px 7%;
+}
+
+.section-heading {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.section-description {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.gold {
+    color: var(--gold);
+}
+
+.notice {
+    background: #332b13;
+    border: 1px solid #806a29;
+    color: #ffe7a2;
+    padding: 15px;
+    border-radius: 9px;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+/* TEAM CARDS */
+
+.teams-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 22px;
+}
+
+.team-card {
+    background: var(--panel);
+    border: 1px solid #28395c;
+    border-radius: 15px;
+    padding: 24px 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.team-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--gold);
+    box-shadow: 0 10px 30px #0005;
+}
+
+.team-emblem {
+    width: 105px;
+    height: 105px;
+    margin: 0 auto 17px;
+    border-radius: 50%;
+    border: 4px solid rgba(255,255,255,0.75);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 20px #0008;
+}
+
+.team-emblem .mascot {
+    font-size: 36px;
+    line-height: 1.1;
+}
+
+.team-emblem .short {
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.team-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.team-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* PLAYER CARDS */
+
+.players-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.player-card {
+    background: var(--panel);
+    border: 1px solid #293958;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.25s;
+}
+
+.player-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+}
+
+.player-photo {
+    height: 310px;
+    background: linear-gradient(145deg, #253e70, #101a32);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.player-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.photo-fallback {
+    display: none;
+    text-align: center;
+    color: var(--gold);
+    font-size: 55px;
+    font-weight: 900;
+}
+
+.player-info {
+    text-align: center;
+    padding: 20px;
+}
+
+.player-info h3 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.player-info p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* MATCHES */
+
+.match-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+}
+
+.match-card {
+    background: var(--panel);
+    border: 1px solid #2b3c60;
+    border-left: 4px solid var(--gold);
+    border-radius: 10px;
+    padding: 23px;
+}
+
+.match-card h3 {
+    margin-bottom: 14px;
+    color: var(--gold);
+}
+
+.match-card p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+/* POINTS TABLE */
+
+.table-container {
+    overflow-x: auto;
+    background: var(--panel);
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #293958;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 600px;
+}
+
+th, td {
+    padding: 16px 12px;
+    text-align: center;
+    border-bottom: 1px solid #2b3b5c;
+}
+
+th {
+    color: var(--gold);
+}
+
+td {
+    color: #e2e8f5;
+}
+
+/* STADIUMS */
+
+.stadium-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.stadium-card {
+    min-height: 145px;
+    padding: 24px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #192d55, #121d38);
+    border: 1px solid #31466f;
+}
+
+.stadium-card .stadium-icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.stadium-card h3 {
+    color: var(--gold);
+    margin-bottom: 9px;
+}
+
+.stadium-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* TICKET FORM */
+
+.ticket-box {
+    max-width: 650px;
+    padding: 32px;
+    background: linear-gradient(135deg, #192d55, #321c51);
+    border: 1px solid #3b4d76;
+    border-radius: 15px;
+}
+
+.ticket-box label {
+    display: block;
+    margin: 14px 0 8px;
+    font-size: 14px;
+}
+
+.ticket-box input,
+.ticket-box select {
+    width: 100%;
+    padding: 14px;
+    border-radius: 7px;
+    border: 1px solid #b9c5dc;
+    background: white;
+    color: #111;
+    outline: none;
+}
+
+.ticket-box button {
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* SQUAD POPUP */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: #000d;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.modal-content {
+    max-width: 720px;
+    margin: 40px auto;
+    padding: 28px;
+    border-radius: 15px;
+    background: #121d38;
+    border: 1px solid #52668e;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    color: var(--gold);
+}
+
+.close-button {
+    border: 0;
+    background: #df3548;
+    color: white;
+    border-radius: 6px;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+.squad-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+}
+
+.squad-player {
+    padding: 13px;
+    background: #202f50;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.squad-note {
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #101a32;
+    border-top: 1px solid #293958;
+    text-align: center;
+    padding: 35px 20px;
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 13px;
+}
+
+footer h2 {
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+@media(max-width: 650px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .hero {
+        min-height: 450px;
+    }
+
+    .hero::after {
+        right: 0;
+        opacity: 0.12;
+    }
+
+    section {
+        padding: 45px 6%;
+    }
+
+    .section-heading {
+        font-size: 28px;
+    }
+
+    .ticket-box {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header>
+    <div class="brand">🏏 THE CRICKET ARENA</div>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#teams">TEAMS</a>
+        <a href="#players">STARS</a>
+        <a href="#schedule">SCHEDULE</a>
+        <a href="#points">POINTS</a>
+        <a href="#stadiums">STADIUMS</a>
+        <a href="#tickets">TICKETS</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="home">
+    <div class="hero-content">
+        <div class="hero-tag">THE ULTIMATE CRICKET EXPERIENCE</div>
+
+        <h1>
+            INDIAN PREMIER<br>
+            <span>LEAGUE 2027</span>
+        </h1>
+
+        <p>
+            Experience the excitement of T20 cricket.
+            Explore your favourite teams, legendary players,
+            match information, stadiums and ticket updates
+            in one place.
+        </p>
+
+        <a href="#teams" class="button">EXPLORE ALL TEAMS →</a>
+    </div>
+</div>
+
+<!-- TEAMS -->
+<section id="teams">
+    <h2 class="section-heading">THE <span class="gold">10 TEAMS</span></h2>
+
+    <p class="section-description">
+        Choose your favourite franchise and explore its sample player list.
+    </p>
+
+    <div class="teams-grid" id="teamsGrid"></div>
+</section>
+
+<!-- PLAYER PHOTOS -->
+<section id="players">
+    <h2 class="section-heading">CRICKET <span class="gold">LEGENDS</span></h2>
+
+    <p class="section-description">
+        Celebrating three famous IPL players.
+    </p>
+
+    <div class="players-grid">
+
+        <div class="player-card">
+            <div class="player-photo">
+                <img
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/MS_Dhoni.jpg"
+                    alt="MS Dhoni"
+                    onerror="showPhotoFallback(this, 'MSD')"
+                >
+                <div class="photo-fallback">MSD</div>
+            </div>
+
+            <div class="player-info">
+                <h3>MS Dhoni</h3>
+                <p>Chennai Super Kings</p>
+            </div>
+        </div>
+
+        <div class="player-card">
+            <div class="player-photo">
+                <img
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Virat_Kohli_portrait.jpg"
+                    alt="Virat Kohli"
+                    onerror="showPhotoFallback(this, 'VK')"
+                >
+                <div class="photo-fallback">VK</div>
+            </div>
+
+            <div class="player-info">
+                <h3>Virat Kohli</h3>
+                <p>Royal Challengers Bengaluru</p>
+            </div>
+        </div>
+
+        <div class="player-card">
+            <div class="player-photo">
+                <img
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Rohit_Sharma.jpg"
+                    alt="Rohit Sharma"
+                    onerror="showPhotoFallback(this, 'RS')"
+                >
+                <div class="photo-fallback">RS</div>
+            </div>
+
+            <div class="player-info">
+                <h3>Rohit Sharma</h3>
+                <p>Mumbai Indians</p>
+            </div>
+        </div>
+
+    </div>
+
+    <p class="section-description" style="margin-top:18px;font-size:12px">
+        Photo credits: Wikimedia Commons.
+        Images are not official IPL jersey portraits.
+    </p>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedule">
+    <h2 class="section-heading">MATCH <span class="gold">SCHEDULE</span></h2>
+
+    <p class="section-description">
+        Sample match cards for the IPL 2027 website.
+    </p>
+
+    <div class="notice">
+        ⚠ IPL 2027 match dates, venues and timings have not been confirmed.
+        The following fixtures are examples only.
+    </div>
+
+    <div class="match-grid">
+
+        <div class="match-card">
+            <h3>CSK vs RCB</h3>
+            <p>🏟 Chennai</p>
+            <p>📅 Date: To be announced</p>
+            <p>🕒 Time: To be announced</p>
+        </div>
+
+        <div class="match-card">
+            <h3>MI vs KKR</h3>
+            <p>🏟 Mumbai</p>
+            <p>📅 Date: To be announced</p>
+            <p>🕒 Time: To be announced</p>
+        </div>
+
+        <div class="match-card">
+            <h3>SRH vs RR</h3>
+            <p>🏟 Hyderabad</p>
+            <p>📅 Date: To be announced</p>
+            <p>🕒 Time: To be announced</p>
+        </div>
+
+        <div class="match-card">
+            <h3>GT vs PBKS</h3>
+            <p>🏟 Ahmedabad</p>
+            <p>📅 Date: To be announced</p>
+            <p>🕒 Time: To be announced</p>
+        </div>
+
+        <div class="match-card">
+            <h3>DC vs LSG</h3>
+            <p>🏟 Delhi</p>
+            <p>📅 Date: To be announced</p>
+            <p>🕒 Time: To be announced</p>
+        </div>
+
+        <div class="match-card">
+            <h3>RCB vs MI</h3>
+            <p>🏟 Bengaluru</p>
+            <p>📅 Date: To be announced</p>
+            <p>🕒 Time: To be announced</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- POINTS TABLE -->
+<section id="points">
+    <h2 class="section-heading">IPL <span class="gold">POINTS TABLE</span></h2>
+
+    <p class="section-description">
+        The table below is a blank demonstration layout, not official standings.
+    </p>
+
+    <div class="notice">
+        ⚠ IPL 2027 points and rankings will be updated after official matches begin.
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>POS</th>
+                    <th>TEAM</th>
+                    <th>PLAYED</th>
+                    <th>WON</th>
+                    <th>LOST</th>
+                    <th>POINTS</th>
+                </tr>
+            </thead>
+
+            <tbody id="pointsTable"></tbody>
+        </table>
+    </div>
+</section>
+
+<!-- STADIUMS -->
+<section id="stadiums">
+    <h2 class="section-heading">ICONIC <span class="gold">STADIUMS</span></h2>
+
+    <p class="section-description">
+        Some of India's well-known cricket venues.
+    </p>
+
+    <div class="stadium-grid">
+
+        <div class="stadium-card">
+            <div class="stadium-icon">🏟️</div>
+            <h3>M. A. Chidambaram Stadium</h3>
+            <p>Chennai, Tamil Nadu</p>
+        </div>
+
+        <div class="stadium-card">
+            <div class="stadium-icon">🏟️</div>
+            <h3>M. Chinnaswamy Stadium</h3>
+            <p>Bengaluru, Karnataka</p>
+        </div>
+
+        <div class="stadium-card">
+            <div class="stadium-icon">🏟️</div>
+            <h3>Wankhede Stadium</h3>
+            <p>Mumbai, Maharashtra</p>
+        </div>
+
+        <div class="stadium-card">
+            <div class="stadium-icon">🏟️</div>
+            <h3>Narendra Modi Stadium</h3>
+            <p>Ahmedabad, Gujarat</p>
+        </div>
+
+        <div class="stadium-card">
+            <div class="stadium-icon">🏟️</div>
+            <h3>Eden Gardens</h3>
+            <p>Kolkata, West Bengal</p>
+        </div>
+
+        <div class="stadium-card">
+            <div class="stadium-icon">🏟️</div>
+            <h3>Rajiv Gandhi International Stadium</h3>
+            <p>Hyderabad, Telangana</p>
+        </div>
+
+        <div class="stadium-card">
+            <div class="stadium-icon">🏟️</div>
+            <h3>Sawai Mansingh Stadium</h3>
+            <p>Jaipur, Rajasthan</p>
+        </div>
+
+        <div class="stadium-card">
+            <div class="stadium-icon">🏟️</div>
+            <h3>Arun Jaitley Stadium</h3>
+            <p>Delhi</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- TICKET SECTION -->
+<section id="tickets">
+    <h2 class="section-heading">TICKET <span class="gold">UPDATES</span></h2>
+
+    <p class="section-description">
+        Register your interest in receiving IPL ticket updates.
+    </p>
+
+    <div class="notice">
+        This is a demonstration form only. It does not book real IPL tickets,
+        accept payments or send information to a ticket provider.
+    </div>
+
+    <div class="ticket-box">
+
+        <form id="ticketForm">
+
+            <label for="name">Full Name</label>
+            <input
+                type="text"
+                id="name"
+                placeholder="Enter your name"
+                required
+            >
+
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label for="teamChoice">Favourite IPL Team</label>
+            <select id="teamChoice" required>
+                <option value="">Choose your team</option>
+                <option>Chennai Super Kings</option>
+                <option>Mumbai Indians</option>
+                <option>Royal Challengers Bengaluru</option>
+                <option>Kolkata Knight Riders</option>
+                <option>Sunrisers Hyderabad</option>
+                <option>Rajasthan Royals</option>
+                <option>Delhi Capitals</option>
+                <option>Punjab Kings</option>
+                <option>Gujarat Titans</option>
+                <option>Lucknow Super Giants</option>
+            </select>
+
+            <label for="city">Preferred Match City</label>
+            <select id="city" required>
+                <option value="">Choose a city</option>
+                <option>Bengaluru</option>
+                <option>Chennai</option>
+                <option>Mumbai</option>
+                <option>Kolkata</option>
+                <option>Hyderabad</option>
+                <option>Delhi</option>
+                <option>Ahmedabad</option>
+                <option>Jaipur</option>
+            </select>
+
+            <button type="submit" class="button">
+                SUBMIT INTEREST
+            </button>
+
+        </form>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h2>🏏 THE CRICKET ARENA</h2>
+
+    <p>Your destination for cricket excitement.</p>
+    <p>Unofficial IPL fan website project.</p>
+    <p>© 2026 The Cricket Arena. All rights reserved.</p>
+    <p>Not affiliated with the BCCI, IPL or any franchise.</p>
+</footer>
+
+<!-- TEAM SQUAD POPUP -->
+<div class="modal" id="squadModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2 id="modalTitle">Team Squad</h2>
+            <button class="close-button" onclick="closeSquad()">
+                CLOSE ✕
+            </button>
+        </div>
+
+        <p class="squad-note" id="squadNote">
+            Sample player list. Official 2027 squads are not confirmed.
+        </p>
+
+        <div class="squad-grid" id="squadList"></div>
+
+    </div>
+</div>
+
+<script>
+
+/* PLAYER PHOTO FALLBACK */
+
+function showPhotoFallback(image, initials) {
+    image.style.display = "none";
+
+    const fallback = image.parentElement.querySelector(".photo-fallback");
+    fallback.textContent = initials;
+    fallback.style.display = "block";
+}
+
+
+/* ALL TEN IPL TEAMS */
+
+const teams = [
+    {
+        name: "Chennai Super Kings",
+        short: "CSK",
+        emoji: "🦁",
+        color: "#f5c400",
+        text: "#111111"
+    },
+    {
+        name: "Mumbai Indians",
+        short: "MI",
+        emoji: "🔵",
+        color: "#0756a8",
+        text: "#ffffff"
+    },
+    {
+        name: "Royal Challengers Bengaluru",
+        short: "RCB",
+        emoji: "👑",
+        color: "#b51e32",
+        text: "#ffffff"
+    },
+    {
+        name: "Kolkata Knight Riders",
+        short: "KKR",
+        emoji: "👑",
+        color: "#563078",
+        text: "#ffffff"
+    },
+    {
+        name: "Sunrisers Hyderabad",
+        short: "SRH",
+        emoji: "🦅",
+        color: "#ed681d",
+        text: "#ffffff"
+    },
+    {
+        name: "Rajasthan Royals",
+        short: "RR",
+        emoji: "👑",
+        color: "#d94d91",
+        text: "#ffffff"
+    },
+    {
+        name: "Delhi Capitals",
+        short: "DC",
+        emoji: "🐯",
+        color: "#174b91",
+        text: "#ffffff"
+    },
+    {
+        name: "Punjab Kings",
+        short: "PBKS",
+        emoji: "🦁",
+        color: "#c9233c",
+        text: "#ffffff"
+    },
+    {
+        name: "Gujarat Titans",
+        short: "GT",
+        emoji: "🛡️",
+        color: "#17445e",
+        text: "#ffffff"
+    },
+    {
+        name: "Lucknow Super Giants",
+        short: "LSG",
+        emoji: "🐅",
+        color: "#20a7bb",
+        text: "#071a28"
+    }
+];
+
+
+/*
+  SAMPLE PLAYER LISTS.
+  These are not verified 2027 squads.
+  Update them when official team squads are announced.
+*/
+
+const squads = {
+
+    CSK: [
+        "Ruturaj Gaikwad",
+        "MS Dhoni",
+        "Shivam Dube",
+        "Ravindra Jadeja",
+        "Dewald Brevis",
+        "Khaleel Ahmed",
+        "Noor Ahmad",
+        "Rahul Tripathi",
+        "Vijay Shankar",
+        "Anshul Kamboj"
+    ],
+
+    MI: [
+        "Hardik Pandya",
+        "Rohit Sharma",
+        "Suryakumar Yadav",
+        "Jasprit Bumrah",
+        "Tilak Varma",
+        "Trent Boult",
+        "Will Jacks",
+        "Ryan Rickelton",
+        "Deepak Chahar",
+        "Naman Dhir"
+    ],
+
+    RCB: [
+        "Virat Kohli",
+        "Rajat Patidar",
+        "Phil Salt",
+        "Bhuvneshwar Kumar",
+        "Josh Hazlewood",
+        "Jitesh Sharma",
+        "Krunal Pandya",
+        "Yash Dayal",
+        "Tim David",
+        "Romario Shepherd"
+    ],
+
+    KKR: [
+        "Ajinkya Rahane",
+        "Rinku Singh",
+        "Sunil Narine",
+        "Andre Russell",
+        "Varun Chakravarthy",
+        "Venkatesh Iyer",
+        "Harshit Rana",
+        "Ramandeep Singh",
+        "Angkrish Raghuvanshi",
+        "Quinton de Kock"
+    ],
+
+    SRH: [
+        "Pat Cummins",
+        "Travis Head",
+        "Abhishek Sharma",
+        "Heinrich Klaasen",
+        "Nitish Kumar Reddy",
+        "Ishan Kishan",
+        "Mohammed Shami",
+        "Harshal Patel",
+        "Rahul Chahar",
+        "Adam Zampa"
+    ],
+
+    RR: [
+        "Sanju Samson",
+        "Yashasvi Jaiswal",
+        "Riyan Parag",
+        "Dhruv Jurel",
+        "Jofra Archer",
+        "Shimron Hetmyer",
+        "Sandeep Sharma",
+        "Wanindu Hasaranga",
+        "Maheesh Theekshana",
+        "Tushar Deshpande"
+    ],
+
+    DC: [
+        "Axar Patel",
+        "KL Rahul",
+        "Kuldeep Yadav",
+        "Tristan Stubbs",
+        "Mitchell Starc",
+        "Abishek Porel",
+        "Mukesh Kumar",
+        "T Natarajan",
+        "Faf du Plessis",
+        "Sameer Rizvi"
+    ],
+
+    PBKS: [
+        "Shreyas Iyer",
+        "Arshdeep Singh",
+        "Yuzvendra Chahal",
+        "Marcus Stoinis",
+        "Prabhsimran Singh",
+        "Shashank Singh",
+        "Glenn Maxwell",
+        "Marco Jansen",
+        "Josh Inglis",
+        "Harpreet Brar"
+    ],
+
+    GT: [
+        "Shubman Gill",
+        "Rashid Khan",
+        "Sai Sudharsan",
+        "Jos Buttler",
+        "Mohammed Siraj",
+        "Kagiso Rabada",
+        "Rahul Tewatia",
+        "Shahrukh Khan",
+        "Prasidh Krishna",
+        "Washington Sundar"
+    ],
+
+    LSG: [
+        "Rishabh Pant",
+        "Nicholas Pooran",
+        "Mayank Yadav",
+        "Ravi Bishnoi",
+        "Aiden Markram",
+        "Mitchell Marsh",
+        "David Miller",
+        "Mohammed Shami",
+        "Avesh Khan",
+        "Abdul Samad"
+    ]
+
+};
+
+
+/* DISPLAY TEAM CARDS */
+
+const teamsGrid = document.getElementById("teamsGrid");
+
+teams.forEach(function(team) {
+
+    const card = document.createElement("div");
+    card.className = "team-card";
+
+    card.innerHTML = `
+        <div class="team-emblem"
+             style="background:${team.color};color:${team.text}">
+
+            <div class="mascot">${team.emoji}</div>
+            <div class="short">${team.short}</div>
+
+        </div>
+
+        <h3>${team.name}</h3>
+        <p>CLICK TO VIEW SQUAD →</p>
+    `;
+
+    card.addEventListener("click", function() {
+        openSquad(team);
+    });
+
+    teamsGrid.appendChild(card);
+
+});
+
+
+/* OPEN SQUAD POPUP */
+
+function openSquad(team) {
+
+    const modal = document.getElementById("squadModal");
+    const title = document.getElementById("modalTitle");
+    const list = document.getElementById("squadList");
+
+    title.textContent = team.name + " Squad";
+
+    list.innerHTML = "";
+
+    const players = squads[team.short] || [];
+
+    players.forEach(function(player, index) {
+
+        const playerBox = document.createElement("div");
+
+        playerBox.className = "squad-player";
+        playerBox.textContent = (index + 1) + ". " + player;
+
+        list.appendChild(playerBox);
+
+    });
+
+    document.getElementById("squadNote").textContent =
+        "Sample player list only. This is not an official 2027 squad announcement.";
+
+    modal.style.display = "block";
+
+}
+
+
+/* CLOSE SQUAD POPUP */
+
+function closeSquad() {
+    document.getElementById("squadModal").style.display = "none";
+}
+
+
+/* CLOSE POPUP WHEN CLICKING OUTSIDE */
+
+document.getElementById("squadModal").addEventListener("click", function(event) {
+
+    if (event.target === this) {
+        closeSquad();
+    }
+
+});
+
+
+/* ESCAPE KEY CLOSES POPUP */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeSquad();
+    }
+
+});
+
+
+/* CREATE POINTS TABLE */
+
+const pointsTable = document.getElementById("pointsTable");
+
+teams.forEach(function(team, index) {
+
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+        <td>${index + 1}</td>
+        <td>${team.short}</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+    `;
+
+    pointsTable.appendChild(row);
+
+});
+
+
+/* DEMONSTRATION TICKET FORM */
+
+document.getElementById("ticketForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const visitorName = document.getElementById("name").value;
+
+    alert(
+        "Thank you, " + visitorName +
+        "! Your demonstration interest form was submitted."
+    );
+
+    this.reset();
+
+});
+
+</script>
+
+</body>
+</html>
